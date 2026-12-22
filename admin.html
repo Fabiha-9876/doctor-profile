@@ -7,9 +7,9 @@
 <title>Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#5e1724; --teal:#8e2a3a; --bg:#fbf6ef; --line:#e7d8ca; --muted:#7a6660; --red:#b42318; }
+  :root { --navy:#2c3e4c; --teal:#4f7180; --bg:#faf9f7; --line:#e3e0da; --muted:#6b7480; --red:#b42318; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: Inter, "Noto Sans Bengali", system-ui, sans-serif; background: var(--bg); color:#2e2220; }
+  body { margin:0; font-family: Inter, "Noto Sans Bengali", system-ui, sans-serif; background: var(--bg); color:#2b3440; }
   .bar { background: var(--navy); color:#fff; padding: 0 20px; height: 58px; display:flex; align-items:center; justify-content:space-between; position: sticky; top:0; z-index: 5; }
   .bar b { font-size: 17px; }
   .bar .right { display:flex; gap:10px; align-items:center; }
@@ -28,20 +28,20 @@
   .light { background:#fff; color: var(--navy); }
   .outline { background:#fff; border:1.5px solid var(--line); color: var(--navy); }
   .danger { background: none; color: var(--red); padding: 6px 10px; font-size: 14px; }
-  .item { border:1.5px solid var(--line); border-radius:12px; padding: 4px 16px 14px; margin-bottom: 12px; position: relative; background:#fdfaf6; }
+  .item { border:1.5px solid var(--line); border-radius:12px; padding: 4px 16px 14px; margin-bottom: 12px; position: relative; background:#fcfbf9; }
   .item .del { position:absolute; top:8px; right:8px; }
   .item.simple { display:flex; gap:8px; align-items:center; padding: 8px; }
   .item.simple input { flex: 1; }
   .item.simple .del { position: static; }
   .photo-row { display:flex; gap: 20px; align-items:center; flex-wrap: wrap; }
-  .photo-row img, .photo-row .ph { width:120px; height:120px; border-radius:50%; object-fit:cover; background:#f5e9df; display:flex; align-items:center; justify-content:center; color: var(--muted); font-size: 13px; }
+  .photo-row img, .photo-row .ph { width:120px; height:120px; border-radius:50%; object-fit:cover; background:#e7eef0; display:flex; align-items:center; justify-content:center; color: var(--muted); font-size: 13px; }
   .savebar { position: fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); padding: 12px 18px; display:flex; justify-content:center; gap: 14px; align-items:center; z-index: 5; }
   .savebar .msg { font-size: 14.5px; color: var(--muted); }
   .savebar .msg.ok { color: #067647; } .savebar .msg.err { color: var(--red); }
   .login { max-width: 400px; margin: 10vh auto; }
   .login .card { padding: 30px; }
   .demo { background:#fff8e6; border:1px solid #f3d98b; color:#7a5200; padding: 10px 14px; border-radius:10px; font-size: 14px; margin-bottom: 16px; }
-  code, .code { background:#f7efe6; border-radius:8px; padding: 10px 12px; display:block; font-size: 13px; word-break: break-all; font-family: ui-monospace, Menlo, monospace; }
+  code, .code { background:#f2f4f5; border-radius:8px; padding: 10px 12px; display:block; font-size: 13px; word-break: break-all; font-family: ui-monospace, Menlo, monospace; }
   @media (max-width: 640px) { .two { grid-template-columns: 1fr; } .card { padding: 18px; } }
 </style>
 </head>

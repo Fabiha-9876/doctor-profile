@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doctor Profile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #5e1724; --teal: #8e2a3a; --teal-soft: #f5e9df; --bg: #fbf6ef;
-    --card: #ffffff; --text: #2e2220; --muted: #7a6660; --line: #ecdfd2;
+    --navy: #2c3e4c; --teal: #4f7180; --teal-soft: #eef3f4; --bg: #faf9f7;
+    --card: #ffffff; --text: #2b3440; --muted: #6b7480; --line: #e8e5e0;
     --radius: 14px;
   }
   * { box-sizing: border-box; }
@@ -17,42 +17,43 @@
   a { color: var(--teal); }
   .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
 
-  header.top { background: var(--navy); color: #fff; }
+  header.top { background: #ffffff; color: var(--navy); border-bottom: 1px solid var(--line); }
   header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
   header.top .brand { font-weight: 600; letter-spacing: .2px; }
-  header.top nav a { color: #f0dcd2; text-decoration: none; margin-left: 20px; font-size: 14px; }
-  header.top nav a:hover { color: #fff; }
+  header.top nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; }
+  header.top nav a:hover { color: var(--teal); }
 
-  .hero { background: linear-gradient(135deg, #4a121c 0%, var(--navy) 55%, #8e2a3a 100%); color: #fff; padding: 56px 0 64px; }
+  .hero { background: linear-gradient(180deg, #f1f4f4 0%, #faf9f7 100%); color: var(--text); padding: 56px 0 60px; border-bottom: 1px solid var(--line); }
   .hero .wrap { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; }
-  .photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 5px solid #f3e3c9; background: #f5e9df; display: flex; align-items: center; justify-content: center; font-size: 64px; color: var(--navy); font-weight: 700; }
-  .hero h1 { margin: 0 0 4px; font-size: 38px; line-height: 1.2; }
-  .hero .degrees { font-size: 18px; opacity: .95; margin-bottom: 14px; }
+  .photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 6px 24px rgba(44,62,76,.12); background: #e7eef0; display: flex; align-items: center; justify-content: center; font-size: 64px; color: var(--teal); font-weight: 600; font-family: Lora, serif; }
+  .hero h1 { margin: 0 0 6px; font-size: 40px; line-height: 1.2; color: var(--navy); font-family: Lora, Georgia, serif; font-weight: 600; }
+  .hero .degrees { font-size: 18px; color: var(--teal); font-weight: 500; margin-bottom: 14px; }
   .hero .role { font-size: 17px; }
-  .hero .inst { font-size: 16px; opacity: .9; }
-  .hero .tagline { margin-top: 16px; font-style: italic; opacity: .9; }
+  .hero .inst { font-size: 16px; color: var(--muted); }
+  .hero .tagline { margin-top: 16px; font-style: italic; color: var(--muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .chip { background: rgba(248,236,217,.14); border: 1px solid rgba(248,236,217,.4); padding: 5px 12px; border-radius: 999px; font-size: 13px; }
+  .chip { background: #fff; border: 1px solid var(--line); color: var(--muted); padding: 5px 12px; border-radius: 999px; font-size: 13px; }
   .hero .actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
   .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; }
-  .btn.primary { background: #f8ecd9; color: var(--navy); }
-  .btn.ghost { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+  .btn.primary { background: var(--teal); color: #fff; }
+  .btn.primary:hover { background: var(--navy); }
+  .btn.ghost { border: 1.5px solid var(--teal); color: var(--teal); background: #fff; }
 
   main { padding: 36px 0 20px; }
-  .notice { background: #fff8e6; border: 1px solid #f3d98b; border-radius: var(--radius); padding: 14px 18px; margin-bottom: 24px; }
-  .notice b { color: #8a5a00; }
+  .notice { background: #fdfaf3; border: 1px solid #ece3cf; border-left: 4px solid #c9a96a; border-radius: var(--radius); padding: 14px 18px; margin-bottom: 24px; }
+  .notice b { color: #7a6230; }
   .notice .item { margin: 4px 0; }
-  .notice .date { color: #8a6d2a; font-size: 13px; margin-right: 8px; }
+  .notice .date { color: #8f7a52; font-size: 13px; margin-right: 8px; }
 
   .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
   .grid.single { grid-template-columns: 1fr; }
   section.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 24px; }
-  section.card h2 { margin: 0 0 14px; font-size: 20px; color: var(--navy); display: flex; align-items: center; gap: 10px; }
-  section.card h2::before { content: ""; width: 6px; height: 20px; border-radius: 3px; background: var(--teal); }
+  section.card h2 { margin: 0 0 14px; font-size: 21px; color: var(--navy); font-family: Lora, Georgia, serif; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  section.card h2::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--teal); }
   .about p { margin: 0 0 12px; white-space: pre-line; }
 
   .spec { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-  .spec div { background: var(--teal-soft); color: #6e1f2c; padding: 10px 14px; border-radius: 10px; font-weight: 500; font-size: 15px; }
+  .spec div { background: var(--teal-soft); color: #3d5a67; padding: 10px 14px; border-radius: 10px; font-weight: 500; font-size: 15px; }
 
   .chamber { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
   .chamber h3 { margin: 0 0 6px; font-size: 17px; }
@@ -72,7 +73,7 @@
 
   .contact .row { display: flex; gap: 10px; margin: 8px 0; }
   .contact .label { color: var(--muted); min-width: 92px; font-size: 14.5px; }
-  .contact .appt { background: var(--teal-soft); border-radius: 10px; padding: 12px 14px; margin-top: 12px; color: #6e1f2c; }
+  .contact .appt { background: var(--teal-soft); border-radius: 10px; padding: 12px 14px; margin-top: 12px; color: #3d5a67; }
 
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0 36px; }
   .state { text-align: center; padding: 80px 20px; color: var(--muted); }
