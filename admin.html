@@ -51,7 +51,7 @@
 <div id="loginView" class="login">
   <div class="card">
     <h2 style="font-size:22px">Admin Login</h2>
-    <p class="hint">Website er tottho update korte password din.</p>
+    <p class="hint">Enter your password to update the website.</p>
     <div id="demoNote"></div>
     <form id="loginForm">
       <label for="pw">Password</label>
@@ -69,13 +69,13 @@
   <div class="bar">
     <b>Admin Panel</b>
     <div class="right">
-      <a class="btn light" href="index.html" target="_blank">Website dekhun</a>
+      <a class="btn light" href="index.html" target="_blank">View Website</a>
       <button class="outline" id="logoutBtn">Logout</button>
     </div>
   </div>
   <div class="wrap" id="form"></div>
   <div class="savebar">
-    <span class="msg" id="saveMsg">Poriborton korar por "Save" chapun.</span>
+    <span class="msg" id="saveMsg">Click "Save" after making changes.</span>
     <button class="primary" id="saveBtn">Save</button>
   </div>
 </div>
@@ -90,32 +90,32 @@ let dirty = false;
 
 // ---------- Form layout (what the doctor can edit) ----------
 const SECTIONS = [
-  { title: "Mul tottho (Basic info)", hint: "Website er upore boro kore ja dekhabe.", fields: [
-    ["name", "Naam", "Dr. ..."],
+  { title: "Basic Information", hint: "Shown prominently at the top of the website.", fields: [
+    ["name", "Full Name", "Dr. ..."],
     ["degrees", "Degree", "MBBS, FCPS (Medicine)"],
-    ["title", "Padobi (Designation)", "Assistant Professor"],
+    ["title", "Designation", "Assistant Professor"],
     ["department", "Department", "Department of Medicine"],
-    ["institution", "Protishthan (Institution)", "Rangpur Medical College & Hospital"],
+    ["institution", "Institution", "Rangpur Medical College & Hospital"],
     ["bmdc", "BMDC Registration No.", "A-12345"],
-    ["tagline", "Ek line er porichoy <small>(optional)</small>", ""],
+    ["tagline", "Tagline <small>(optional)</small>", ""],
   ]},
-  { title: "Chobi (Photo)", photo: true },
-  { title: "Porichoy (About)", hint: "Dui paragraph er moddhe ekta faka line dile alada paragraph hobe.", fields: [["about", "About", "", "textarea"]] },
-  { title: "Bishesh daksho (Areas of expertise)", list: "specialties", simple: true, add: "Notun bishoy jog korun" },
-  { title: "Chamber o shomoy", list: "chambers", add: "Notun chamber jog korun", item: [
-    ["name", "Chamber er naam"], ["address", "Thikana"], ["days", "Kon din", "Saturday to Thursday"],
-    ["time", "Shomoy", "5:00 PM to 9:00 PM"], ["phone", "Serial number"], ["map", "Google Map link <small>(optional)</small>"] ]},
-  { title: "Notice", hint: "Jemon chamber bondho, chhuti, ba notun shomoy. Puran notice muche felun.", list: "notices", add: "Notun notice jog korun", item: [
-    ["date", "Tarikh", "", "date"], ["text", "Notice", "", "textarea"] ]},
-  { title: "Shikkha (Education)", list: "education", add: "Notun degree jog korun", item: [
-    ["degree", "Degree"], ["institute", "Protishthan"], ["year", "Shal"] ]},
-  { title: "Ovigota (Experience)", list: "experience", add: "Notun job jog korun", item: [
-    ["role", "Padobi"], ["place", "Kothay"], ["period", "Kobe theke kobe", "2021 to present"] ]},
-  { title: "Publications", list: "publications", add: "Notun publication jog korun", item: [
-    ["title", "Title"], ["journal", "Journal"], ["year", "Shal"], ["link", "Link <small>(optional)</small>"] ]},
-  { title: "Jogajog (Contact)", group: "contact", fields: [
+  { title: "Profile Photo", photo: true },
+  { title: "About", hint: "Leave a blank line between paragraphs to start a new paragraph.", fields: [["about", "About", "", "textarea"]] },
+  { title: "Areas of Expertise", list: "specialties", simple: true, add: "Add expertise" },
+  { title: "Chambers & Visiting Hours", list: "chambers", add: "Add chamber", item: [
+    ["name", "Chamber Name"], ["address", "Address"], ["days", "Days", "Saturday to Thursday"],
+    ["time", "Time", "5:00 PM to 9:00 PM"], ["phone", "Serial / Appointment Number"], ["map", "Google Maps Link <small>(optional)</small>"] ]},
+  { title: "Notice", hint: "For example chamber closures, holidays, or new timings. Remove old notices when they expire.", list: "notices", add: "Add notice", item: [
+    ["date", "Date", "", "date"], ["text", "Notice", "", "textarea"] ]},
+  { title: "Education", list: "education", add: "Add degree", item: [
+    ["degree", "Degree"], ["institute", "Institution"], ["year", "Year"] ]},
+  { title: "Experience", list: "experience", add: "Add position", item: [
+    ["role", "Position"], ["place", "Organization"], ["period", "Period", "2021 to present"] ]},
+  { title: "Publications", list: "publications", add: "Add publication", item: [
+    ["title", "Title"], ["journal", "Journal"], ["year", "Year"], ["link", "Link <small>(optional)</small>"] ]},
+  { title: "Contact", group: "contact", fields: [
     ["phone", "Phone"], ["email", "Email"], ["facebook", "Facebook page link <small>(optional)</small>"],
-    ["appointment", "Appointment er niyom", "Serial er jonno shokal 10 ta theke call korun.", "textarea"] ]},
+    ["appointment", "Appointment Instructions", "For appointments, please call from 10 AM.", "textarea"] ]},
 ];
 
 function input(path, label, ph, type) {
@@ -143,17 +143,17 @@ function renderForm() {
              long.map(f => input(prefix.concat(f[0]), f[1], f[2], f[3])).join("");
     } else if (s.photo) {
       body = `<div class="photo-row">
-        ${data.photo ? `<img src="${esc(data.photo)}" alt="">` : `<div class="ph">Chobi nai</div>`}
+        ${data.photo ? `<img src="${esc(data.photo)}" alt="">` : `<div class="ph">No photo</div>`}
         <div>
           <input type="file" id="photoFile" accept="image/*" style="border:0;padding:0">
-          <p class="hint" style="margin:8px 0">Chobi automatic choto kore save hobe.</p>
-          ${data.photo ? `<button class="danger" id="photoRemove" type="button">Chobi muche felun</button>` : ""}
+          <p class="hint" style="margin:8px 0">The photo will be resized automatically.</p>
+          ${data.photo ? `<button class="danger" id="photoRemove" type="button">Remove photo</button>` : ""}
         </div></div>`;
     } else if (s.list) {
       const arr = data[s.list] || [];
       body = arr.map((it, i) => s.simple
-        ? `<div class="item simple"><input data-path='${JSON.stringify([s.list, i])}' value="${esc(it)}"><button class="danger del" data-del="${s.list}" data-i="${i}" type="button">Muche felun</button></div>`
-        : `<div class="item"><button class="danger del" data-del="${s.list}" data-i="${i}" type="button">Muche felun</button>
+        ? `<div class="item simple"><input data-path='${JSON.stringify([s.list, i])}' value="${esc(it)}"><button class="danger del" data-del="${s.list}" data-i="${i}" type="button">Remove</button></div>`
+        : `<div class="item"><button class="danger del" data-del="${s.list}" data-i="${i}" type="button">Remove</button>
             <div class="two">${s.item.filter(f => f[3] !== "textarea").map(f => input([s.list, i, f[0]], f[1], f[2], f[3])).join("")}</div>
             ${s.item.filter(f => f[3] === "textarea").map(f => input([s.list, i, f[0]], f[1], f[2], f[3])).join("")}</div>`
       ).join("") + `<button class="outline" data-add="${si}" type="button">+ ${s.add}</button>`;
@@ -162,18 +162,18 @@ function renderForm() {
   }).join("");
 
   const siteUrl = new URL("index.html", location.href).href;
-  document.getElementById("form").innerHTML = (Site.DEMO ? `<div class="demo">DEMO mode. Ekhono Google Sheet er sathe connect kora hoy nai, tai poriborton shudhu ei browser e thakbe.</div>` : "") + html + `
-    <div class="card"><h2>Medical college er website e lagano</h2>
-      <p class="hint">Medical er IT team ke nicher link ba code ta pathan.</p>
+  document.getElementById("form").innerHTML = (Site.DEMO ? `<div class="demo">DEMO mode. Not connected to Google Sheets yet, so changes are saved in this browser only.</div>` : "") + html + `
+    <div class="card"><h2>Add to the Medical College Website</h2>
+      <p class="hint">Send the link or the embed code below to the medical college IT team.</p>
       <label>Website link</label><div class="code" style="white-space:pre-wrap">${esc(siteUrl)}</div>
       <label>Embed code (iframe)</label><div class="code" style="white-space:pre-wrap">${esc(`<iframe id="doctor-profile" src="${siteUrl}?embed=1" style="width:100%;height:1600px;border:0" title="Doctor profile"></iframe>
 <script>addEventListener("message",function(e){if(e.data&&e.data.doctorSiteHeight){document.getElementById("doctor-profile").style.height=(e.data.doctorSiteHeight+20)+"px";}});<\/script>`)}
-      <p class="hint" style="margin-top:8px">Script line ta optional. Eta thakle frame er uchchota nijei content er shoman hoy.</p></div>
+      <p class="hint" style="margin-top:8px">The script line is optional. It makes the frame resize to fit the content.</p></div>
     </div>
-    ${Site.DEMO ? "" : `<div class="card"><h2>Password bodlan</h2>
-      <div class="two"><div><label for="newPw">Notun password <small>(kompokkhe 8 okkhor)</small></label><input id="newPw" type="password" autocomplete="new-password"></div>
-      <div><label for="newPw2">Abar likhun</label><input id="newPw2" type="password" autocomplete="new-password"></div></div>
-      <div style="margin-top:14px"><button class="outline" id="pwBtn" type="button">Password bodlan</button> <span id="pwMsg" style="font-size:14px"></span></div></div>`}`;
+    ${Site.DEMO ? "" : `<div class="card"><h2>Change Password</h2>
+      <div class="two"><div><label for="newPw">New Password <small>(at least 8 characters)</small></label><input id="newPw" type="password" autocomplete="new-password"></div>
+      <div><label for="newPw2">Confirm Password</label><input id="newPw2" type="password" autocomplete="new-password"></div></div>
+      <div style="margin-top:14px"><button class="outline" id="pwBtn" type="button">Change Password</button> <span id="pwMsg" style="font-size:14px"></span></div></div>`}`;
 }
 
 // ---------- Events ----------
@@ -194,7 +194,7 @@ document.addEventListener("click", e => {
     if (items[0]) items[0].focus();
   }
   if (t.dataset.del != null) {
-    if (!confirm("Eta muche felben?")) return;
+    if (!confirm("Remove this item?")) return;
     data[t.dataset.del].splice(+t.dataset.i, 1);
     renderForm(); markDirty();
   }
@@ -204,13 +204,13 @@ document.addEventListener("click", e => {
 document.addEventListener("change", async e => {
   if (e.target.id !== "photoFile" || !e.target.files[0]) return;
   try { data.photo = await shrinkImage(e.target.files[0], 480); renderForm(); markDirty(); }
-  catch (err) { alert("Ei chobi ta khola jacche na. Onno ekta try korun (JPG ba PNG)."); }
+  catch (err) { alert("This photo could not be opened. Please try another one (JPG or PNG)."); }
 });
 
 function markDirty() {
   dirty = true;
   const m = document.getElementById("saveMsg");
-  m.className = "msg"; m.textContent = "Save kora hoy nai.";
+  m.className = "msg"; m.textContent = "Unsaved changes.";
 }
 window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -235,14 +235,14 @@ function shrinkImage(file, max) {
 
 async function save() {
   const btn = document.getElementById("saveBtn"), m = document.getElementById("saveMsg");
-  btn.disabled = true; m.className = "msg"; m.textContent = "Save hocche...";
+  btn.disabled = true; m.className = "msg"; m.textContent = "Saving...";
   data.updatedAt = new Date().toISOString();
   try {
     const r = await Site.call("save", { password, data });
-    if (!r.ok) throw new Error(r.error || "Save hoy nai");
-    dirty = false; m.className = "msg ok"; m.textContent = "Save hoyeche! Website update hoye geche.";
+    if (!r.ok) throw new Error(r.error || "Save failed");
+    dirty = false; m.className = "msg ok"; m.textContent = "Saved! The website has been updated.";
   } catch (err) {
-    m.className = "msg err"; m.textContent = "Somossa: " + err.message + ". Internet check kore abar try korun.";
+    m.className = "msg err"; m.textContent = "Problem: " + err.message + ". Please check your internet connection and try again.";
   }
   btn.disabled = false;
 }
@@ -250,11 +250,11 @@ document.getElementById("saveBtn").onclick = save;
 
 async function changePassword() {
   const a = document.getElementById("newPw").value, b = document.getElementById("newPw2").value, m = document.getElementById("pwMsg");
-  if (a.length < 8) { m.style.color = "var(--red)"; m.textContent = "Kompokkhe 8 okkhor din."; return; }
-  if (a !== b) { m.style.color = "var(--red)"; m.textContent = "Dui jaygay password mile nai."; return; }
+  if (a.length < 8) { m.style.color = "var(--red)"; m.textContent = "Please use at least 8 characters."; return; }
+  if (a !== b) { m.style.color = "var(--red)"; m.textContent = "The passwords do not match."; return; }
   const r = await Site.call("changePassword", { password, newPassword: a });
-  if (r.ok) { password = a; m.style.color = "#067647"; m.textContent = "Password bodle geche."; }
-  else { m.style.color = "var(--red)"; m.textContent = r.error || "Hoy nai."; }
+  if (r.ok) { password = a; m.style.color = "#067647"; m.textContent = "Password changed."; }
+  else { m.style.color = "var(--red)"; m.textContent = r.error || "Could not change password."; }
 }
 
 // ---------- Login ----------
@@ -266,7 +266,7 @@ document.getElementById("loginForm").onsubmit = async e => {
   try {
     const pw = document.getElementById("pw").value;
     const r = await Site.call("login", { password: pw });
-    if (!r.ok) throw new Error(r.error || "Password vul");
+    if (!r.ok) throw new Error(r.error || "Incorrect password");
     password = pw;
     sessionStorage.setItem("doctor_admin_pw", pw);
     await openEditor();
@@ -274,7 +274,7 @@ document.getElementById("loginForm").onsubmit = async e => {
   btn.disabled = false;
 };
 document.getElementById("logoutBtn").onclick = () => {
-  if (dirty && !confirm("Save na kore ber hoben?")) return;
+  if (dirty && !confirm("You have unsaved changes. Log out anyway?")) return;
   dirty = false; sessionStorage.removeItem("doctor_admin_pw"); location.reload();
 };
 async function openEditor() {

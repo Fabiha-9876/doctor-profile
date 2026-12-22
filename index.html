@@ -125,7 +125,7 @@ const clean = a => (a || []).filter(x => x && Object.values(typeof x === "object
 
 function render(d) {
   if (!d || !String(d.name || "").trim()) {
-    document.getElementById("app").innerHTML = `<div class="state">Profile shiggiri ashche.<br>Coming soon.</div>`;
+    document.getElementById("app").innerHTML = `<div class="state">Profile coming soon.</div>`;
     return;
   }
   const c = d.contact || {};
@@ -219,7 +219,7 @@ function render(d) {
 }
 
 Site.loadProfile().then(render).catch(err => {
-  document.getElementById("app").innerHTML = `<div class="state">Profile load kora jacche na. Ektu pore abar try korun.<br><small>${esc(err.message)}</small></div>`;
+  document.getElementById("app").innerHTML = `<div class="state">The profile could not be loaded. Please try again shortly.<br><small>${esc(err.message)}</small></div>`;
 });
 </script>
 </body>

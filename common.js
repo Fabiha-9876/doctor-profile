@@ -19,9 +19,9 @@
   // Apps Script accepts text/plain POST without a CORS preflight.
   async function call(action, payload) {
     if (DEMO) {
-      if (payload.password !== "demo") return { ok: false, error: "Password vul (demo password: demo)" };
+      if (payload.password !== "demo") return { ok: false, error: "Incorrect password (demo password: demo)" };
       if (action === "save") localStorage.setItem(DEMO_KEY, JSON.stringify(payload.data));
-      if (action === "changePassword") return { ok: false, error: "Demo mode e password bodlano jay na." };
+      if (action === "changePassword") return { ok: false, error: "Password cannot be changed in demo mode." };
       return { ok: true };
     }
     const r = await fetch(API, {
@@ -29,7 +29,16 @@
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(Object.assign({ action }, payload))
     });
-    return r.json();
+    const res = await r.json();
+    // Server messages are in Banglish; show them in English.
+    const EN = {
+      "Password vul": "Incorrect password",
+      "Onek bar vul password. 15 minute pore try korun.": "Too many wrong attempts. Please try again in 15 minutes.",
+      "Kompokkhe 8 okkhor din.": "Please use at least 8 characters.",
+      "Data nai": "No data to save"
+    };
+    if (res && res.error && EN[res.error]) res.error = EN[res.error];
+    return res;
   }
 
   function esc(s) {
