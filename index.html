@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctor Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f3550; --teal: #0d8478; --teal-soft: #e3f3f1; --bg: #f4f7f9;
+    --card: #ffffff; --text: #1c2b36; --muted: #5d6f7c; --line: #e2e8ee;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, "Noto Sans Bengali", system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+  a { color: var(--teal); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { background: var(--navy); color: #fff; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  header.top .brand { font-weight: 600; letter-spacing: .2px; }
+  header.top nav a { color: #cfe3ef; text-decoration: none; margin-left: 20px; font-size: 14px; }
+  header.top nav a:hover { color: #fff; }
+
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, #12506f 60%, var(--teal) 100%); color: #fff; padding: 56px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; }
+  .photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 5px solid rgba(255,255,255,.85); background: #dfe9ef; display: flex; align-items: center; justify-content: center; font-size: 64px; color: var(--navy); font-weight: 700; }
+  .hero h1 { margin: 0 0 4px; font-size: 38px; line-height: 1.2; }
+  .hero .degrees { font-size: 18px; opacity: .95; margin-bottom: 14px; }
+  .hero .role { font-size: 17px; }
+  .hero .inst { font-size: 16px; opacity: .9; }
+  .hero .tagline { margin-top: 16px; font-style: italic; opacity: .9; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); padding: 5px 12px; border-radius: 999px; font-size: 13px; }
+  .hero .actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: #fff; color: var(--navy); }
+  .btn.ghost { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+
+  main { padding: 36px 0 20px; }
+  .notice { background: #fff8e6; border: 1px solid #f3d98b; border-radius: var(--radius); padding: 14px 18px; margin-bottom: 24px; }
+  .notice b { color: #8a5a00; }
+  .notice .item { margin: 4px 0; }
+  .notice .date { color: #8a6d2a; font-size: 13px; margin-right: 8px; }
+
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+  .grid.single { grid-template-columns: 1fr; }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 24px; }
+  section.card h2 { margin: 0 0 14px; font-size: 20px; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+  section.card h2::before { content: ""; width: 6px; height: 20px; border-radius: 3px; background: var(--teal); }
+  .about p { margin: 0 0 12px; white-space: pre-line; }
+
+  .spec { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .spec div { background: var(--teal-soft); color: #0a5a52; padding: 10px 14px; border-radius: 10px; font-weight: 500; font-size: 15px; }
+
+  .chamber { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+  .chamber h3 { margin: 0 0 6px; font-size: 17px; }
+  .chamber .row { color: var(--muted); font-size: 14.5px; margin: 3px 0; }
+  .chamber .row strong { color: var(--text); font-weight: 600; }
+
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { position: relative; padding: 0 0 16px 22px; border-left: 2px solid var(--line); margin-left: 6px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); }
+  .timeline .t { font-weight: 600; }
+  .timeline .s { color: var(--muted); font-size: 14.5px; }
+
+  .pubs { padding-left: 20px; margin: 0; }
+  .pubs li { margin-bottom: 10px; }
+  .pubs .meta { color: var(--muted); font-size: 14px; }
+
+  .contact .row { display: flex; gap: 10px; margin: 8px 0; }
+  .contact .label { color: var(--muted); min-width: 92px; font-size: 14.5px; }
+  .contact .appt { background: var(--teal-soft); border-radius: 10px; padding: 12px 14px; margin-top: 12px; color: #0a5a52; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0 36px; }
+  .state { text-align: center; padding: 80px 20px; color: var(--muted); }
+
+  /* Embed mode (inside the medical college website iframe) */
+  body.embed header.top, body.embed footer .admin-link { display: none; }
+  body.embed .hero { padding: 32px 0 36px; }
+
+  @media (max-width: 760px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; gap: 20px; }
+    .photo { margin: 0 auto; width: 170px; height: 170px; }
+    .chips, .hero .actions { justify-content: center; }
+    .hero h1 { font-size: 30px; }
+    .grid { grid-template-columns: 1fr; }
+    .grid > div { min-width: 0; }
+    header.top nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand" id="brand">Doctor Profile</div>
+    <nav>
+      <a href="#about">About</a><a href="#chambers">Chamber</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<div id="app"><div class="state">Loading...</div></div>
+<footer>
+  <div id="updated"></div>
+  <div class="admin-link"><a href="admin.html" style="color:var(--muted)">Admin</a></div>
+</footer>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+const { esc, safeUrl } = Site;
+if (new URLSearchParams(location.search).get("embed") === "1") document.body.classList.add("embed");
+
+function initials(name) {
+  return (name || "").replace(/^dr\.?\s*/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => (w.match(/[\p{L}\p{N}]/u) || [""])[0]).join("").toUpperCase() || "Dr";
+}
+function fmtDate(v) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v));
+  if (!m) return v;
+  return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+const clean = a => (a || []).filter(x => x && Object.values(typeof x === "object" ? x : { v: x }).some(v => String(v).trim()));
+
+function render(d) {
+  if (!d || !String(d.name || "").trim()) {
+    document.getElementById("app").innerHTML = `<div class="state">Profile shiggiri ashche.<br>Coming soon.</div>`;
+    return;
+  }
+  const c = d.contact || {};
+  document.title = (d.name || "Doctor") + (d.degrees ? " | " + d.degrees : "");
+  document.getElementById("brand").textContent = d.name || "Doctor Profile";
+  const photo = safeUrl(d.photo)
+    ? `<img class="photo" src="${esc(safeUrl(d.photo))}" alt="${esc(d.name)}">`
+    : `<div class="photo">${esc(initials(d.name))}</div>`;
+  const tel = c.phone ? `tel:${String(c.phone).replace(/[^0-9+]/g, "")}` : "";
+
+  const notices = clean(d.notices);
+  const chambers = clean(d.chambers);
+  const edu = clean(d.education), exp = clean(d.experience), pubs = clean(d.publications);
+  const specs = clean(d.specialties);
+
+  document.getElementById("app").innerHTML = `
+  <div class="hero"><div class="wrap">
+    ${photo}
+    <div>
+      <h1>${esc(d.name)}</h1>
+      ${d.degrees ? `<div class="degrees">${esc(d.degrees)}</div>` : ""}
+      ${d.title || d.department ? `<div class="role">${esc([d.title, d.department].filter(Boolean).join(", "))}</div>` : ""}
+      ${d.institution ? `<div class="inst">${esc(d.institution)}</div>` : ""}
+      ${d.tagline ? `<div class="tagline">${esc(d.tagline)}</div>` : ""}
+      <div class="chips">${d.bmdc ? `<span class="chip">BMDC Reg. No. ${esc(d.bmdc)}</span>` : ""}</div>
+      <div class="actions">
+        ${tel ? `<a class="btn primary" href="${esc(tel)}">Call for Appointment</a>` : ""}
+        ${chambers.length ? `<a class="btn ghost" href="#chambers">Chamber &amp; Time</a>` : ""}
+      </div>
+    </div>
+  </div></div>
+
+  <main><div class="wrap">
+    ${notices.length ? `<div class="notice"><b>Notice</b>${notices.map(n =>
+      `<div class="item">${n.date ? `<span class="date">${esc(fmtDate(n.date))}</span>` : ""}${esc(n.text)}</div>`).join("")}</div>` : ""}
+
+    <div class="grid">
+      <div class="col">
+        ${d.about ? `<section class="card about" id="about"><h2>About</h2>${
+          String(d.about).split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join("")}</section>` : ""}
+        ${specs.length ? `<section class="card"><h2>Areas of Expertise</h2><div class="spec">${
+          specs.map(s => `<div>${esc(s)}</div>`).join("")}</div></section>` : ""}
+        ${edu.length || exp.length ? `<section class="card" id="education">
+          ${edu.length ? `<h2>Education</h2><ul class="timeline">${edu.map(e =>
+            `<li><div class="t">${esc(e.degree)}</div><div class="s">${esc([e.institute, e.year].filter(Boolean).join(", "))}</div></li>`).join("")}</ul>` : ""}
+          ${exp.length ? `<h2 style="margin-top:${edu.length ? 26 : 0}px">Experience</h2><ul class="timeline">${exp.map(e =>
+            `<li><div class="t">${esc(e.role)}</div><div class="s">${esc([e.place, e.period].filter(Boolean).join(", "))}</div></li>`).join("")}</ul>` : ""}
+        </section>` : ""}
+        ${pubs.length ? `<section class="card"><h2>Publications</h2><ol class="pubs">${pubs.map(p => {
+          const link = safeUrl(p.link);
+          const t = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title);
+          return `<li>${t}<div class="meta">${esc([p.journal, p.year].filter(Boolean).join(", "))}</div></li>`;
+        }).join("")}</ol></section>` : ""}
+      </div>
+      <div class="col">
+        ${chambers.length ? `<section class="card" id="chambers"><h2>Chamber &amp; Visiting Hours</h2>${chambers.map(ch => `
+          <div class="chamber">
+            <h3>${esc(ch.name)}</h3>
+            ${ch.address ? `<div class="row">${esc(ch.address)}</div>` : ""}
+            ${ch.days ? `<div class="row"><strong>Days:</strong> ${esc(ch.days)}</div>` : ""}
+            ${ch.time ? `<div class="row"><strong>Time:</strong> ${esc(ch.time)}</div>` : ""}
+            ${ch.phone ? `<div class="row"><strong>Serial:</strong> <a href="tel:${esc(String(ch.phone).replace(/[^0-9+]/g, ""))}">${esc(ch.phone)}</a></div>` : ""}
+            ${safeUrl(ch.map) ? `<div class="row"><a href="${esc(safeUrl(ch.map))}" target="_blank" rel="noopener">View on map</a></div>` : ""}
+          </div>`).join("")}</section>` : ""}
+        <section class="card contact" id="contact"><h2>Contact</h2>
+          ${c.phone ? `<div class="row"><span class="label">Phone</span><a href="${esc(tel)}">${esc(c.phone)}</a></div>` : ""}
+          ${c.email ? `<div class="row"><span class="label">Email</span><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>` : ""}
+          ${safeUrl(c.facebook) ? `<div class="row"><span class="label">Facebook</span><a href="${esc(safeUrl(c.facebook))}" target="_blank" rel="noopener">Page</a></div>` : ""}
+          ${c.appointment ? `<div class="appt">${esc(c.appointment)}</div>` : ""}
+        </section>
+      </div>
+    </div>
+  </div></main>`;
+
+  // If one column has no sections, let the other use the full width.
+  const grid = document.querySelector(".grid");
+  const cols = [...grid.querySelectorAll(":scope > .col")];
+  cols.forEach(col => { if (!col.querySelector("section")) col.remove(); });
+  if (grid.children.length < 2) grid.classList.add("single");
+  // Hide menu links whose section is empty.
+  document.querySelectorAll("header.top nav a").forEach(a => { a.hidden = !document.querySelector(a.getAttribute("href")); });
+
+  if (d.updatedAt) {
+    document.getElementById("updated").textContent = "Last updated: " + new Date(d.updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  }
+  // Let a parent page (iframe) resize to fit the content.
+  if (window.parent !== window) {
+    const send = () => window.parent.postMessage({ doctorSiteHeight: document.documentElement.scrollHeight }, "*");
+    send(); window.addEventListener("load", send); window.addEventListener("resize", send);
+  }
+}
+
+Site.loadProfile().then(render).catch(err => {
+  document.getElementById("app").innerHTML = `<div class="state">Profile load kora jacche na. Ektu pore abar try korun.<br><small>${esc(err.message)}</small></div>`;
+});
+</script>
+</body>
+</html>

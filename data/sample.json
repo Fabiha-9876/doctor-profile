@@ -1,0 +1,30 @@
+{
+  "name": "Dr. Your Name",
+  "title": "Assistant Professor",
+  "department": "Department of Medicine",
+  "institution": "Rangpur Medical College & Hospital, Rangpur",
+  "degrees": "MBBS, FCPS (Medicine)",
+  "bmdc": "A-00000",
+  "photo": "",
+  "tagline": "Compassionate, evidence-based care for every patient.",
+  "about": "Ekhane daktar shaheber shongkhipto porichoy thakbe. Koto bochor dhore practice korchen, kon bishoye bishesh daksho, ar rogider jonno unar approach ki.\n\nAdmin panel theke ei lekha poriborton kora jabe.",
+  "specialties": ["Diabetes & Hormone Disorders", "Hypertension", "Fever & Infectious Diseases", "Thyroid Disorders"],
+  "chambers": [
+    {"name": "Sample Diagnostic Centre", "address": "Jail Road, Rangpur", "days": "Saturday to Thursday", "time": "5:00 PM to 9:00 PM", "phone": "01XXXXXXXXX", "map": ""}
+  ],
+  "education": [
+    {"degree": "FCPS (Medicine)", "institute": "Bangladesh College of Physicians and Surgeons", "year": "2018"},
+    {"degree": "MBBS", "institute": "Rangpur Medical College", "year": "2010"}
+  ],
+  "experience": [
+    {"role": "Assistant Professor, Medicine", "place": "Rangpur Medical College & Hospital", "period": "2021 to present"}
+  ],
+  "publications": [
+    {"title": "Sample article title goes here", "journal": "Journal Name", "year": "2023", "link": ""}
+  ],
+  "notices": [
+    {"date": "2026-12-20", "text": "Sample notice. Example: Chamber bondho thakbe 25 December."}
+  ],
+  "contact": {"phone": "01XXXXXXXXX", "email": "doctor@example.com", "appointment": "Serial er jonno shokal 10 ta theke call korun.", "facebook": ""},
+  "updatedAt": ""
+}
