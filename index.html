@@ -8,8 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #2c3e4c; --teal: #4f7180; --teal-soft: #eef3f4; --bg: #faf9f7;
-    --card: #ffffff; --text: #2b3440; --muted: #6b7480; --line: #e8e5e0;
+    --navy: #3f3b2c; --teal: #7a7a4a; --teal-soft: #f0ede0; --bg: #faf7f1;
+    --card: #ffffff; --text: #3a362c; --muted: #7d7668; --line: #e9e2d4;
+    --hero: #f2ebdd; --photo-bg: #ebe3d2; --soft-text: #5c5a38;
     --radius: 14px;
   }
   * { box-sizing: border-box; }
@@ -23,9 +24,9 @@
   header.top nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; }
   header.top nav a:hover { color: var(--teal); }
 
-  .hero { background: linear-gradient(180deg, #f1f4f4 0%, #faf9f7 100%); color: var(--text); padding: 56px 0 60px; border-bottom: 1px solid var(--line); }
+  .hero { background: linear-gradient(180deg, var(--hero) 0%, var(--bg) 100%); color: var(--text); padding: 56px 0 60px; border-bottom: 1px solid var(--line); }
   .hero .wrap { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; }
-  .photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 6px 24px rgba(44,62,76,.12); background: #e7eef0; display: flex; align-items: center; justify-content: center; font-size: 64px; color: var(--teal); font-weight: 600; font-family: Lora, serif; }
+  .photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 6px 24px rgba(0,0,0,.10); background: var(--photo-bg); display: flex; align-items: center; justify-content: center; font-size: 64px; color: var(--teal); font-weight: 600; font-family: Lora, serif; }
   .hero h1 { margin: 0 0 6px; font-size: 40px; line-height: 1.2; color: var(--navy); font-family: Lora, Georgia, serif; font-weight: 600; }
   .hero .degrees { font-size: 18px; color: var(--teal); font-weight: 500; margin-bottom: 14px; }
   .hero .role { font-size: 17px; }
@@ -34,7 +35,7 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .chip { background: #fff; border: 1px solid var(--line); color: var(--muted); padding: 5px 12px; border-radius: 999px; font-size: 13px; }
   .hero .actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
   .btn.primary { background: var(--teal); color: #fff; }
   .btn.primary:hover { background: var(--navy); }
   .btn.ghost { border: 1.5px solid var(--teal); color: var(--teal); background: #fff; }
@@ -47,13 +48,13 @@
 
   .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
   .grid.single { grid-template-columns: 1fr; }
-  section.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 24px; }
-  section.card h2 { margin: 0 0 14px; font-size: 21px; color: var(--navy); font-family: Lora, Georgia, serif; font-weight: 600; display: flex; align-items: center; gap: 10px; }
-  section.card h2::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--teal); }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; margin-bottom: 24px; box-shadow: 0 2px 14px rgba(60,50,40,.05); }
+  section.card h2 { margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 21px; color: var(--navy); font-family: Lora, Georgia, serif; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  section.card h2::before { content: none; }
   .about p { margin: 0 0 12px; white-space: pre-line; }
 
   .spec { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-  .spec div { background: var(--teal-soft); color: #3d5a67; padding: 10px 14px; border-radius: 10px; font-weight: 500; font-size: 15px; }
+  .spec div { background: var(--teal-soft); color: var(--soft-text); padding: 10px 16px; border-radius: 999px; font-weight: 500; font-size: 15px; }
 
   .chamber { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
   .chamber h3 { margin: 0 0 6px; font-size: 17px; }
@@ -73,7 +74,7 @@
 
   .contact .row { display: flex; gap: 10px; margin: 8px 0; }
   .contact .label { color: var(--muted); min-width: 92px; font-size: 14.5px; }
-  .contact .appt { background: var(--teal-soft); border-radius: 10px; padding: 12px 14px; margin-top: 12px; color: #3d5a67; }
+  .contact .appt { background: var(--teal-soft); border-radius: 10px; padding: 12px 14px; margin-top: 12px; color: var(--soft-text); }
 
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0 36px; }
   .state { text-align: center; padding: 80px 20px; color: var(--muted); }
